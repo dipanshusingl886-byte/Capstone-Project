@@ -16,8 +16,8 @@ const PORT = process.env.PORT || 5050;
 app.use(cors());
 app.use(express.json());
 
-// Serve static frontend files (HTML, CSS, JS)
-app.use(express.static(path.join(__dirname)));
+// Serve static frontend files (HTML, CSS, JS) while keeping "/" mapped to login.html
+app.use(express.static(path.join(__dirname), { index: false }));
 
 // Home route
 app.get("/", (req, res) => {
