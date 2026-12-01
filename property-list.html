@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentEase - Verified Rental Properties & PGs | List Your Property</title>
+    <meta name="description" content="Browse verified rooms, single studios, executive PGs, and flats for rent with zero brokerage. Or list your own rental property on RentEase in minutes.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="property-list.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="login.html" class="brand">
+                🏠 Rent<span>Ease</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="login.html" class="nav-link">Home</a></li>
+                <li><a href="property-list.html" class="nav-link active">Explore Properties</a></li>
+                <li><a href="dashboard.html" class="nav-link">Tenant Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+                <button class="btn-post-property" onclick="openPostModal()">
+                    ➕ List Property
+                </button>
+                <a href="dashboard.html" class="btn-dashboard-nav">Dashboard →</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-container">
+            <div class="hero-header-row">
+                <div class="hero-titles">
+                    <h1>Verified Rooms, PGs & Flats for Rent 🏠</h1>
+                    <p>Discover 100% verified single rooms, executive co-ed PGs, and independent apartments in top tech localities. Zero brokerage guaranteed.</p>
+                </div>
+                <div class="hero-stats-row">
+                    <div class="stat-badge">
+                        <div class="stat-badge-num" id="statTotalUnits">8</div>
+                        <div class="stat-badge-label">Available Units</div>
+                    </div>
+                    <div class="stat-badge">
+                        <div class="stat-badge-num">₹6,000</div>
+                        <div class="stat-badge-label">Starting Rent</div>
+                    </div>
+                    <div class="stat-badge">
+                        <div class="stat-badge-num">0%</div>
+                        <div class="stat-badge-label">Brokerage</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content & Filters -->
+    <main class="content-container">
+        <!-- Filter Card -->
+        <div class="filter-card">
+            <div class="search-inputs-grid">
+                <div class="form-group">
+                    <label class="form-label" for="searchInput">Location or Landmark</label>
+                    <input type="text" id="searchInput" class="form-input" placeholder="e.g. Koramangala, Indiranagar, HSR, Metro...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="typeFilter">Property Type</label>
+                    <select id="typeFilter" class="form-select">
+                        <option value="all">All Types</option>
+                        <option value="PG">PG (Boys / Girls / Co-ed)</option>
+                        <option value="Single Room">Single Room / 1RK</option>
+                        <option value="1BHK">1 BHK Apartment</option>
+                        <option value="Car">Cars (Self-Drive)</option>
+                        <option value="Bike">Bikes & Scooters</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="budgetFilter">Max Budget</label>
+                    <select id="budgetFilter" class="form-select">
+                        <option value="all">Any Budget</option>
+                        <option value="8000">Under ₹8,000 / mo</option>
+                        <option value="12000">Under ₹12,000 / mo</option>
+                        <option value="16000">Under ₹16,000 / mo</option>
+                        <option value="25000">Under ₹25,000 / mo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="sortFilter">Sort By</label>
+                    <select id="sortFilter" class="form-select">
+                        <option value="recommended">Recommended</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating-desc">Highest Rated ⭐</option>
+                        <option value="newest">Newly Listed ✨</option>
+                    </select>
+                </div>
+
+                <button class="btn-reset-filters" onclick="resetFilters()">Reset Filters</button>
+            </div>
+
+            <!-- Extra Filters: Quick Pills & Amenity Chips -->
+            <div class="filter-extra-row">
+                <div class="type-pills">
+                    <button class="type-pill active" data-type="all" onclick="selectTypePill(this, 'all')">All Rentals</button>
+                    <button class="type-pill" data-type="rooms" onclick="selectTypePill(this, 'rooms')">🏠 Rooms & PGs</button>
+                    <button class="type-pill" data-type="PG" onclick="selectTypePill(this, 'PG')">PGs</button>
+                    <button class="type-pill" data-type="Single Room" onclick="selectTypePill(this, 'Single Room')">🛏️ Single Rooms</button>
+                    <button class="type-pill" data-type="1BHK" onclick="selectTypePill(this, '1BHK')">🏢 1 BHK Flats</button>
+                    <button class="type-pill" data-type="Car" onclick="selectTypePill(this, 'Car')">🚗 Cars</button>
+                    <button class="type-pill" data-type="Bike" onclick="selectTypePill(this, 'Bike')">🏍️ Bikes</button>
+                </div>
+
+                <div class="chips-container">
+                    <span class="chip-label">Amenities:</span>
+                    <div class="amenity-chip" data-amenity="WiFi" onclick="toggleAmenity(this)">📶 WiFi</div>
+                    <div class="amenity-chip" data-amenity="AC" onclick="toggleAmenity(this)">❄️ AC</div>
+                    <div class="amenity-chip" data-amenity="Food Included" onclick="toggleAmenity(this)">🍲 Food Included</div>
+                    <div class="amenity-chip" data-amenity="Attached Bath" onclick="toggleAmenity(this)">🚿 Attached Bath</div>
+                    <div class="amenity-chip" data-amenity="Power Backup" onclick="toggleAmenity(this)">⚡ Power Backup</div>
+                    <div class="amenity-chip" data-amenity="No Brokerage" onclick="toggleAmenity(this)">🏷️ Zero Brokerage</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Title & Results Bar -->
+        <div class="section-header">
+            <h2 class="section-title">
+                Available Accommodations
+            </h2>
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <span class="results-count-text" id="resultsCount">Loading properties...</span>
+                <button class="btn-post-property" style="font-size: 13px; padding: 7px 14px;" onclick="openPostModal()">
+                    ➕ Add Listing
+                </button>
+            </div>
+        </div>
+
+        <!-- Listings Grid -->
+        <div class="listings-grid" id="listingsContainer">
+            <!-- Dynamically populated -->
+        </div>
+    </main>
+
+    <!-- Modal 1: Property Details & Booking -->
+    <div class="modal-overlay" id="propertyModal" onclick="closeModalOnOutside(event, 'propertyModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('propertyModal')">✕</button>
+            <div class="modal-img-wrap">
+                <img id="modalImg" src="" alt="Property Preview">
+            </div>
+            
+            <!-- Gallery Thumbnails (Little Photos) -->
+            <div class="modal-gallery-thumbs" id="modalGalleryThumbs"></div>
+
+            <div class="modal-content">
+                <div class="modal-header-row">
+                    <div>
+                        <h2 class="modal-title" id="modalTitle">Property Title</h2>
+                        <p class="card-location" id="modalLocation">📍 Location</p>
+                    </div>
+                    <div>
+                        <div class="modal-price" id="modalPrice">₹0</div>
+                        <div class="deposit-text" id="modalDeposit">Deposit: 1 Month</div>
+                    </div>
+                </div>
+
+                <p class="modal-desc" id="modalDesc"></p>
+
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <div class="spec-label">Stay Type</div>
+                        <div class="spec-val" id="modalType">-</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Occupancy</div>
+                        <div class="spec-val" id="modalOccupancy">Co-ed</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Notice Period</div>
+                        <div class="spec-val">30 Days</div>
+                    </div>
+                </div>
+
+                <!-- Host Direct Contact Card -->
+                <div class="host-info-card">
+                    <div class="host-profile">
+                        <img id="modalHostAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Host" class="host-avatar">
+                        <div>
+                            <div class="host-name" id="modalHostName">Verified Host</div>
+                            <div class="host-status">🟢 Responds within 15 mins</div>
+                        </div>
+                    </div>
+                    <div class="host-actions">
+                        <a id="modalWhatsAppBtn" href="#" target="_blank" class="btn-whatsapp">💬 WhatsApp</a>
+                        <a id="modalCallBtn" href="#" class="btn-call">📞 Call</a>
+                    </div>
+                </div>
+
+                <!-- Schedule Visit Form -->
+                <div style="background: var(--slate-100); padding: 20px; border-radius: var(--radius-md);">
+                    <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px; color: var(--slate-900);">📅 Schedule a Free In-Person Visit</h3>
+                    <form onsubmit="handleScheduleVisit(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                            <div>
+                                <label class="form-label">Preferred Date</label>
+                                <input type="date" id="visitDate" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Time Slot</label>
+                                <select id="visitSlot" class="form-select">
+                                    <option value="Morning (10:00 AM - 1:00 PM)">Morning (10:00 AM - 1:00 PM)</option>
+                                    <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
+                                    <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-card-primary" style="width: 100%; padding: 12px; font-size: 14px;">Confirm Visit Appointment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: "List Your Property" Owner Form -->
+    <div class="modal-overlay" id="postPropertyModal" onclick="closeModalOnOutside(event, 'postPropertyModal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('postPropertyModal')">✕</button>
+            <div class="modal-content" style="padding-top: 28px;">
+                <h2 class="modal-form-title">➕ List Your Rental Property</h2>
+                <p class="modal-form-sub">Post your room, PG, or flat on RentEase for free. Connect directly with verified tenants.</p>
+
+                <form id="postPropertyForm" onsubmit="handlePostProperty(event)">
+                    <!-- Step 1: Basics -->
+                    <div class="form-section-title">🏠 Basic Information</div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label" for="postTitle">Property / PG Title *</label>
+                        <input type="text" id="postTitle" class="form-input" placeholder="e.g. Sri Krishna Executive PG or Cozy 1BHK" required>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="postType">Stay Type *</label>
+                            <select id="postType" class="form-select" required>
+                                <option value="PG">PG (Paying Guest)</option>
+                                <option value="Single Room">Single Room / 1RK</option>
+                                <option value="1BHK">1 BHK Apartment</option>
+                                <option value="Car">Car (Self-Drive)</option>
+                                <option value="Bike">Bike / Scooter</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="postOccupancy">Occupancy Rule *</label>
+                            <select id="postOccupancy" class="form-select" required>
+                                <option value="Co-ed PG">Co-ed (All Welcome)</option>
+                                <option value="Boys Only">Boys Only</option>
+                                <option value="Girls Only">Girls Only</option>
+                                <option value="Private Studio">Private Studio</option>
+                                <option value="Family Friendly">Family Friendly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Location & Rent -->
+                    <div class="form-section-title">📍 Location & Pricing</div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label" for="postLocation">Full Address / Landmark *</label>
+                        <input type="text" id="postLocation" class="form-input" placeholder="e.g. 7th Block, Koramangala, Bengaluru" required>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="postPrice">Monthly Rent (₹) *</label>
+                            <input type="number" id="postPrice" class="form-input" placeholder="e.g. 9500" min="2000" max="200000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="postDeposit">Security Deposit *</label>
+                            <input type="text" id="postDeposit" class="form-input" placeholder="e.g. ₹10,000 (1 Month)" required>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Photos (Preset picker + custom URL) -->
+                    <div class="form-section-title">📸 Property Photos</div>
+                    <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 8px;">Pick a high quality room photo preset or paste your custom image URL:</p>
+                    
+                    <div class="photo-picker-grid">
+                        <div class="photo-pick-option selected" onclick="selectPresetPhoto(this, 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80')">
+                            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=300&q=80" alt="Preset 1">
+                            <span class="photo-pick-label">Cozy Room</span>
+                        </div>
+                        <div class="photo-pick-option" onclick="selectPresetPhoto(this, 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80')">
+                            <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=300&q=80" alt="Preset 2">
+                            <span class="photo-pick-label">Twin Bed PG</span>
+                        </div>
+                        <div class="photo-pick-option" onclick="selectPresetPhoto(this, 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80')">
+                            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=300&q=80" alt="Preset 3">
+                            <span class="photo-pick-label">Luxury Suite</span>
+                        </div>
+                        <div class="photo-pick-option" onclick="selectPresetPhoto(this, 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80')">
+                            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=300&q=80" alt="Preset 4">
+                            <span class="photo-pick-label">Modern 1BHK</span>
+                        </div>
+                        <div class="photo-pick-option" onclick="selectPresetPhoto(this, 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef3?auto=format&fit=crop&w=800&q=80')">
+                            <img src="https://images.unsplash.com/photo-1540518614846-7ede433c4ef3?auto=format&fit=crop&w=300&q=80" alt="Preset 5">
+                            <span class="photo-pick-label">Bright Studio</span>
+                        </div>
+                        <div class="photo-pick-option" onclick="selectPresetPhoto(this, 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80')">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=300&q=80" alt="Preset 6">
+                            <span class="photo-pick-label">Balcony Flat</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label" for="postImageUrl">Or Custom Photo URL</label>
+                        <input type="url" id="postImageUrl" class="form-input" value="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80" oninput="updatePhotoPreview(this.value)">
+                    </div>
+
+                    <!-- Step 4: Amenities -->
+                    <div class="form-section-title">✨ Included Amenities</div>
+                    <div class="amenity-checkbox-grid">
+                        <label class="checkbox-item"><input type="checkbox" name="postAmenity" value="WiFi" checked> 📶 High-Speed WiFi</label>
+                        <label class="checkbox-item"><input type="checkbox" name="postAmenity" value="AC" checked> ❄️ Air Conditioning</label>
+                        <label class="checkbox-item"><input type="checkbox" name="postAmenity" value="Food Included" checked> 🍲 Food Included</label>
+                        <label class="checkbox-item"><input type="checkbox" name="postAmenity" value="Attached Bath" checked> 🚿 Attached Bath</label>
+                        <label class="checkbox-item"><input type="checkbox" name="postAmenity" value="Power Backup" checked> ⚡ Power Backup</label>
+                        <label class="checkbox-item"><input type="checkbox" name="postAmenity" value="No Brokerage" checked> 🏷️ Zero Brokerage</label>
+                    </div>
+
+                    <!-- Step 5: Host Contact -->
+                    <div class="form-section-title">👤 Owner / Host Details</div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="postHostName">Owner / Host Name *</label>
+                            <input type="text" id="postHostName" class="form-input" placeholder="e.g. Ramesh Sharma" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="postHostPhone">Phone Number *</label>
+                            <input type="tel" id="postHostPhone" class="form-input" placeholder="+91 98765 43210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label" for="postDesc">Property Description</label>
+                        <textarea id="postDesc" class="form-input" style="min-height: 80px; resize: vertical;" placeholder="Describe furnishings, proximity to metro, food menu, rules..."></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-reset-filters" onclick="closeModal('postPropertyModal')">Cancel</button>
+                        <button type="submit" class="btn-submit-property">Publish Property Listing 🚀</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastIcon">🎉</span>
+        <span id="toastMsg">Notification message</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 RentEase Inc. All rental properties are verified for quality and safety. Zero brokerage guaranteed.</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script src="script.js"></script>
+    <script src="properties-data.js"></script>
+    <script src="property-list.js"></script>
+</body>
+</html>
