@@ -1,0 +1,20 @@
+body.redirect-body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.redirect-link {
+    color: #2878ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.redirect-link:hover {
+    text-decoration: underline;
+}

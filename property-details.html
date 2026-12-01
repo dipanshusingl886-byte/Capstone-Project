@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentEase - Property Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="property-details.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <a href="login.html" class="brand">🏠 Rent<span>Ease</span></a>
+
+            <ul class="nav-links">
+                <li><a href="login.html" class="nav-link">Home</a></li>
+                <li><a href="property-list.html" class="nav-link active">Explore Properties</a></li>
+                <li><a href="dashboard.html" class="nav-link">Tenant Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">🌙</button>
+                <a href="property-list.html?action=list" class="btn-post-property">➕ List Property</a>
+                <a href="dashboard.html" class="btn-dashboard-nav">Dashboard →</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="details-page">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="login.html">Home</a>
+            <span>/</span>
+            <a href="property-list.html">Properties</a>
+            <span>/</span>
+            <span id="breadcrumbTitle">Loading...</span>
+        </nav>
+
+        <!-- Not Found State -->
+        <section id="notFoundState" class="not-found-card" hidden>
+            <div class="not-found-icon">🏚️</div>
+            <h2>Rental Not Found</h2>
+            <p>We couldn't find the property you're looking for. It may have been removed or the link is invalid.</p>
+            <a href="property-list.html" class="btn-primary-action">Browse All Properties →</a>
+        </section>
+
+        <!-- Property Details Content -->
+        <section id="detailsContent" class="details-layout" hidden>
+            <!-- Left Column: Gallery & Details -->
+            <div class="details-main">
+                <div class="gallery-card">
+                    <div class="main-image-wrap">
+                        <img id="detailMainImg" src="" alt="Property Image">
+                        <span class="badge-type" id="detailTypeBadge">PG</span>
+                        <span class="badge-verified">✓ Verified Listing</span>
+                    </div>
+                    <div class="thumbs-row" id="detailThumbsRow"></div>
+                </div>
+
+                <div class="info-card">
+                    <div class="title-row">
+                        <div>
+                            <div class="rating-pill" id="detailRatingPill">⭐ 4.8 (42 reviews)</div>
+                            <h1 id="detailTitle">Property Title</h1>
+                            <p class="detail-location" id="detailLocation">📍 Location</p>
+                        </div>
+
+                        <div class="title-actions">
+                            <button id="detailFavBtn" class="btn-icon-action" type="button" title="Save to Favorites">🤍 Save</button>
+                            <button id="detailShareBtn" class="btn-icon-action" type="button" title="Copy Share Link">🔗 Share</button>
+                        </div>
+                    </div>
+
+                    <div class="specs-grid">
+                        <div class="spec-box">
+                            <span class="spec-label">Category / Type</span>
+                            <strong class="spec-value" id="specType">-</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">Occupancy / Spec</span>
+                            <strong class="spec-value" id="specOccupancy">-</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">Availability</span>
+                            <strong class="spec-value" id="specAvailability">Immediate</strong>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-label">Brokerage Fee</span>
+                            <strong class="spec-value spec-highlight">₹0 (Zero Brokerage)</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>About This Rental</h2>
+                        <p id="detailDescription" class="detail-description"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h2>Amenities & Highlights</h2>
+                        <div class="amenities-grid" id="detailAmenitiesGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Pricing, Host & Visit Form -->
+            <aside class="details-sidebar">
+                <div class="booking-card">
+                    <div class="price-header">
+                        <div>
+                            <span class="price-big" id="detailPrice">₹0</span>
+                            <span class="price-unit" id="detailPriceUnit">/ month</span>
+                        </div>
+                        <span class="deposit-pill" id="detailDeposit">Deposit: 1 Month</span>
+                    </div>
+
+                    <div class="host-box">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Host Avatar" class="host-avatar">
+                        <div>
+                            <div class="host-name" id="detailHostName">Verified Host</div>
+                            <div class="host-status">🟢 Typically responds in 15 mins</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-row">
+                        <a id="detailWhatsAppBtn" href="#" target="_blank" rel="noopener" class="btn-whatsapp">💬 WhatsApp</a>
+                        <a id="detailCallBtn" href="#" class="btn-call">📞 Call Host</a>
+                    </div>
+
+                    <hr class="divider">
+
+                    <h3 class="visit-heading">📅 Schedule a Visit / Book Slot</h3>
+                    <form id="detailVisitForm" class="visit-form">
+                        <div class="form-field">
+                            <label for="visitorName">Your Name</label>
+                            <input type="text" id="visitorName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="visitorPhone">Phone or Email</label>
+                            <input type="text" id="visitorPhone" placeholder="+91 98765 43210 or email" required>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-field">
+                                <label for="detailVisitDate">Preferred Date</label>
+                                <input type="date" id="detailVisitDate" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="detailVisitSlot">Time Slot</label>
+                                <select id="detailVisitSlot">
+                                    <option value="Morning (10:00 AM - 1:00 PM)">Morning (10 AM - 1 PM)</option>
+                                    <option value="Afternoon (2:00 PM - 5:00 PM)">Afternoon (2 PM - 5 PM)</option>
+                                    <option value="Evening (5:00 PM - 8:00 PM)">Evening (5 PM - 8 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary-action btn-full">Confirm Visit Appointment 🚀</button>
+                    </form>
+
+                    <div id="visitConfirmationBox" class="visit-confirmed" hidden></div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Similar Rentals -->
+        <section id="similarSection" class="similar-section" hidden>
+            <h2>Similar Rentals Nearby</h2>
+            <div class="similar-grid" id="similarGrid"></div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastIcon">🔔</span>
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <footer>
+        <p>© 2026 RentEase Inc. All rental properties are verified for quality and safety. Zero brokerage guaranteed.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="properties-data.js"></script>
+    <script src="property-details.js"></script>
+</body>
+</html>

@@ -732,6 +732,10 @@
             border-radius: var(--radius-sm);
             cursor: pointer;
             transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         body.dark-mode .btn-card-outline {

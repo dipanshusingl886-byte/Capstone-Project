@@ -868,6 +868,10 @@
             cursor: pointer;
             transition: var(--transition);
             text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-card-outline:hover {
@@ -892,6 +896,75 @@
         .btn-card-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-1px);
+        }
+
+        .visits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+
+        .visit-card {
+            background: var(--card-bg);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .visit-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .visit-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--slate-800);
+        }
+
+        .visit-status-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            white-space: nowrap;
+        }
+
+        .visit-meta {
+            font-size: 13px;
+            color: var(--slate-600);
+            line-height: 1.6;
+        }
+
+        .visit-card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-cancel-visit {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        body.dark-mode .btn-cancel-visit {
+            background: rgba(220, 38, 38, 0.18);
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
         }
 
         /* Empty state */

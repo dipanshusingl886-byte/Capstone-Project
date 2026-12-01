@@ -9,49 +9,81 @@
 </head>
 <body>
     <!-- Navbar -->
-    <header>
-        <nav>
-            <div class="logo"><a href="login.html" style="color: inherit; text-decoration: none;">RentEase</a></div>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="login.html" class="brand-link">
+                    <span class="logo-icon">R</span>
+                    <span>RentEase</span>
+                </a>
+            </div>
 
             <div class="nav-links">
-                <a href="login.html">Home</a>
-                <a href="property-list.html">Property List</a>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="#properties">Explore</a>
-                <a href="#how-it-works">How It Works</a>
+                <a href="login.html" class="nav-link active">Home</a>
+                <a href="property-list.html" class="nav-link">Property List</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="#properties" class="nav-link">Explore</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
 
-                <a href="property-list.html?action=list" class="nav-btn-link"><button class="btn" type="button" style="background: #10b981; color: white; font-weight: 700;">+ List Property</button></a>
-                <a href="dashboard.html" class="nav-btn-link"><button class="btn dashboard-btn" type="button" style="background: #2878ff; color: white;">Dashboard</button></a>
-                <a href="signin.html" class="nav-btn-link"><button class="btn login" type="button">Login</button></a>
-                <a href="signup.html" class="nav-btn-link"><button class="btn signup" type="button">Sign Up</button></a>
+                <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode" aria-pressed="false">🌙</button>
+
+                <a href="property-list.html?action=list" class="nav-btn-link">
+                    <button class="btn btn-list-prop" type="button">+ List Property</button>
+                </a>
+                <a href="dashboard.html" class="nav-btn-link">
+                    <button class="btn dashboard-btn" type="button">Dashboard</button>
+                </a>
+
+                <span id="navGuestActions" class="nav-auth-group">
+                    <a href="signin.html" class="nav-btn-link">
+                        <button class="btn login" type="button">Login</button>
+                    </a>
+                    <a href="signup.html" class="nav-btn-link">
+                        <button class="btn signup" type="button">Sign Up</button>
+                    </a>
+                </span>
+
+                <span id="navUserActions" class="nav-auth-group nav-user-actions" hidden>
+                    <a href="dashboard.html" class="nav-user-pill" id="navUserGreeting">👤 Account</a>
+                    <button class="btn btn-logout" id="navLogoutBtn" type="button">Logout</button>
+                </span>
             </div>
         </nav>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
-            <h1>Rent Anything, Anytime</h1>
-            <p>Rooms, PGs, Apartments, Bikes, Cars, and More</p>
-
-            <div class="search-box">
-                <input type="text" id="heroSearchInput" placeholder="Search rooms, PGs, locations...">
-                <button onclick="window.location.href='property-list.html'">Search</button>
+        <div class="hero-content home-hero-content">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                100% VERIFIED ZERO-BROKERAGE RENTALS
             </div>
+            <h1>Rent Anything, <span>Anytime</span></h1>
+            <p class="hero-subtitle">Rooms, PGs, Apartments, Bikes, Cars, and More</p>
+
+            <form class="search-box home-search-box" id="heroSearchForm">
+                <input
+                    type="text"
+                    id="heroSearchInput"
+                    placeholder="Search rooms, PGs, Koramangala, cars, bikes..."
+                    autocomplete="off"
+                >
+                <button type="submit" id="heroSearchBtn" class="search-button">Search</button>
+            </form>
         </div>
     </section>
 
     <!-- Featured Rental Homes Section -->
-    <section class="featured-homes" style="padding: 60px 7%; background: #ffffff; text-align: center;">
-        <h2 class="section-title" style="margin-bottom: 12px;">Find Your Perfect Rental Home</h2>
-        <p style="color: #64748b; font-size: 18px; max-width: 650px; margin: 0 auto 24px;">
+    <section class="featured-homes">
+        <h2 class="section-title">Find Your Perfect Rental Home</h2>
+        <p class="featured-subtitle">
             Discover verified rental properties, apartments, PGs, and houses at affordable prices.
         </p>
-        <div style="margin-bottom: 30px;">
-            <a href="property-list.html" class="btn" style="background: #2878ff; font-weight: 600; padding: 12px 28px; text-decoration: none; border-radius: 8px; display: inline-block;">Browse All Properties →</a>
+        <div class="featured-cta">
+            <a href="property-list.html" class="btn btn-primary">Browse All Properties →</a>
         </div>
-        <div style="max-width: 1000px; margin: 0 auto; overflow: hidden; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
-            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200" alt="Rental Home" style="width: 100%; height: 380px; object-fit: cover; display: block;">
+        <div class="featured-banner">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200" alt="Rental Home">
         </div>
     </section>
 
@@ -60,30 +92,36 @@
         <h2 class="section-title">Popular Categories</h2>
 
         <div class="category-container">
-            <div class="category-card">
-                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" alt="Houses & PGs">
+            <div class="category-card" data-category="rooms" tabindex="0" role="button" aria-label="Explore Rooms and PGs">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" alt="Houses & PGs">
+                </div>
                 <div class="category-content">
                     <h3>🏠 Rooms & PGs</h3>
                     <p>Verified single rooms, shared PGs, and flats.</p>
-                    <a href="property-list.html" style="color: #2878ff; font-weight: 600; text-decoration: none;">Explore Rooms & PGs →</a>
+                    <a href="property-list.html?category=rooms" class="category-link">Explore Rooms & PGs →</a>
                 </div>
             </div>
 
-            <div class="category-card">
-                <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8" alt="Cars">
+            <div class="category-card" data-category="cars" tabindex="0" role="button" aria-label="Explore Cars">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8" alt="Cars">
+                </div>
                 <div class="category-content">
                     <h3>🚗 Cars</h3>
                     <p>Cars for daily trips, weekend getaways, and travel.</p>
-                    <a href="#properties" style="color: #4f46e5; font-weight: 600; text-decoration: none;">Explore Cars →</a>
+                    <a href="property-list.html?category=cars" class="category-link">Explore Cars →</a>
                 </div>
             </div>
 
-            <div class="category-card">
-                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39" alt="Bikes">
+            <div class="category-card" data-category="bikes" tabindex="0" role="button" aria-label="Explore Bikes">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39" alt="Bikes">
+                </div>
                 <div class="category-content">
                     <h3>🏍️ Bikes</h3>
                     <p>Affordable bikes, scooters, and commuter rides.</p>
-                    <a href="#properties" style="color: #4f46e5; font-weight: 600; text-decoration: none;">Explore Bikes →</a>
+                    <a href="property-list.html?category=bikes" class="category-link">Explore Bikes →</a>
                 </div>
             </div>
         </div>
@@ -92,23 +130,23 @@
     <!-- How RentEase Works -->
     <section class="how-it-works" id="how-it-works">
         <h2 class="section-title">How RentEase Works</h2>
-        <p style="text-align: center; color: #64748b; margin-top: -20px; margin-bottom: 40px; font-size: 16px;">Rent anything in just three simple steps!</p>
+        <p class="how-subtitle">Rent anything in just three simple steps!</p>
 
         <div class="steps-container">
             <div class="step-card">
-                <h1 style="font-size: 42px; margin-bottom: 12px;">🔍</h1>
+                <div class="step-emoji">🔍</div>
                 <h3>1. Find Your Rental</h3>
                 <p>Explore verified rooms, PGs, houses, bikes, and cars with zero brokerage.</p>
             </div>
 
             <div class="step-card">
-                <h1 style="font-size: 42px; margin-bottom: 12px;">📅</h1>
+                <div class="step-emoji">📅</div>
                 <h3>2. Choose Your Dates</h3>
                 <p>Schedule an in-person visit or book instant slots at your convenience.</p>
             </div>
 
             <div class="step-card">
-                <h1 style="font-size: 42px; margin-bottom: 12px;">🔑</h1>
+                <div class="step-emoji">🔑</div>
                 <h3>3. Enjoy Your Rental</h3>
                 <p>Move into your new space or drive away with hassle-free rental support.</p>
             </div>
@@ -123,31 +161,33 @@
                 Turn your empty room, flat, PG, or vehicle into an earning opportunity.
                 Join RentEase and connect with thousands of verified tenants.
             </p>
-            <a href="signup.html" class="partner-btn">Become a Host / Partner →</a>
+            <a href="signup.html" class="btn btn-white partner-btn">Become a Host / Partner →</a>
         </div>
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about" style="padding: 70px 7%; background: #ffffff; text-align: center;">
-        <h2 class="section-title" style="margin-bottom: 16px;">About RentEase</h2>
-        <p style="max-width: 800px; margin: 0 auto; color: #475569; line-height: 1.8; font-size: 16px;">
+    <section class="about" id="about">
+        <h2 class="section-title">About RentEase</h2>
+        <p class="about-text">
             RentEase is India's next-generation rental platform designed to bring transparency, affordability, and simplicity to finding accommodations and rentals. From verified co-ed PGs and private studios to personal mobility rentals, we eliminate hidden costs and connect verified hosts directly with renters.
         </p>
     </section>
 
     <!-- Newsletter -->
     <section class="newsletter">
-        <h2>Stay in the Loop 📩</h2>
-        <p>Get updates about new rental listings, PG vacancies, and special discounts.</p>
+        <div>
+            <h2>Stay in the Loop 📩</h2>
+            <p>Get updates about new rental listings, PG vacancies, and special discounts.</p>
+        </div>
 
-        <form onsubmit="event.preventDefault(); alert('Thank you for subscribing to RentEase updates!');">
-            <input type="email" placeholder="Enter your email address" required>
+        <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
             <button type="submit">Subscribe</button>
         </form>
     </section>
 
     <!-- Footer -->
-    <footer id="contact" style="background: #1e293b; color: #94a3b8; padding: 40px 7%; text-align: center;">
+    <footer id="contact" class="site-footer home-footer">
         <p>&copy; 2026 RentEase. All Rights Reserved. | Designed for effortless rentals.</p>
     </footer>
 
