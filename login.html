@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentEase - Rent Anything, Anytime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="login.css">
 </head>
@@ -11,36 +14,28 @@
     <!-- Navbar -->
     <header class="site-header">
         <nav class="navbar">
-            <div class="logo">
-                <a href="login.html" class="brand-link">
-                    <span class="logo-icon">R</span>
-                    <span>RentEase</span>
-                </a>
-            </div>
+            <a href="login.html" class="logo">
+                <span class="logo-icon">R</span>
+                <span>RentEase</span>
+            </a>
 
             <div class="nav-links">
                 <a href="login.html" class="nav-link active">Home</a>
-                <a href="property-list.html" class="nav-link">Property List</a>
-                <a href="dashboard.html" class="nav-link">Dashboard</a>
-                <a href="#properties" class="nav-link">Explore</a>
+                <a href="property-list.html" class="nav-link">Properties</a>
+                <a href="#featured" class="nav-link">Featured</a>
+                <a href="#properties" class="nav-link">Categories</a>
                 <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </div>
 
+            <div class="nav-actions">
                 <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode" aria-pressed="false">🌙</button>
 
-                <a href="property-list.html?action=list" class="nav-btn-link">
-                    <button class="btn btn-list-prop" type="button">+ List Property</button>
-                </a>
-                <a href="dashboard.html" class="nav-btn-link">
-                    <button class="btn dashboard-btn" type="button">Dashboard</button>
-                </a>
+                <a href="property-list.html?action=list" class="btn btn-list-prop">+ List Property</a>
 
                 <span id="navGuestActions" class="nav-auth-group">
-                    <a href="signin.html" class="nav-btn-link">
-                        <button class="btn login" type="button">Login</button>
-                    </a>
-                    <a href="signup.html" class="nav-btn-link">
-                        <button class="btn signup" type="button">Sign Up</button>
-                    </a>
+                    <a href="signin.html" class="login-link">Log In</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up <span>→</span></a>
                 </span>
 
                 <span id="navUserActions" class="nav-auth-group nav-user-actions" hidden>
@@ -53,102 +48,202 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content home-hero-content">
-            <div class="eyebrow">
-                <span class="status-dot"></span>
-                100% VERIFIED ZERO-BROKERAGE RENTALS
-            </div>
-            <h1>Rent Anything, <span>Anytime</span></h1>
-            <p class="hero-subtitle">Rooms, PGs, Apartments, Bikes, Cars, and More</p>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    100% VERIFIED ZERO-BROKERAGE RENTALS
+                </div>
 
-            <form class="search-box home-search-box" id="heroSearchForm">
-                <input
-                    type="text"
-                    id="heroSearchInput"
-                    placeholder="Search rooms, PGs, Koramangala, cars, bikes..."
-                    autocomplete="off"
+                <h1>Rent Homes, PGs &amp; Rides <span>Without Brokerage</span></h1>
+
+                <p class="hero-description">
+                    Discover verified single rooms, executive PGs, furnished 1BHKs, self-drive cars, and commuter bikes across top localities — transparent pricing and direct host connect.
+                </p>
+
+                <form class="search-box" id="heroSearchForm">
+                    <div class="search-field">
+                        <div class="search-icon">🔍</div>
+                        <div class="search-input-wrap">
+                            <label for="heroSearchInput">Location or Keyword</label>
+                            <input
+                                type="text"
+                                id="heroSearchInput"
+                                placeholder="Koramangala, Indiranagar, PG, SUV..."
+                                autocomplete="off"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="search-divider"></div>
+
+                    <div class="search-field search-field-select">
+                        <div class="search-icon">🏠</div>
+                        <div class="search-input-wrap">
+                            <label for="heroCategorySelect">Category</label>
+                            <select id="heroCategorySelect">
+                                <option value="">All Rentals</option>
+                                <option value="rooms">Rooms, PGs &amp; Flats</option>
+                                <option value="cars">Self-Drive Cars</option>
+                                <option value="bikes">Bikes &amp; Scooters</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="heroSearchBtn" class="search-button">
+                        Search <span>→</span>
+                    </button>
+                </form>
+
+                <div class="hero-trust">
+                    <span>✓ Zero Brokerage</span>
+                    <span>✓ Owner Verified</span>
+                    <span>✓ Instant Visit Booking</span>
+                </div>
+            </div>
+
+            <div class="hero-image-wrap">
+                <img
+                    src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1100&q=80"
+                    alt="Modern verified rental home"
+                    class="hero-image"
                 >
-                <button type="submit" id="heroSearchBtn" class="search-button">Search</button>
-            </form>
+                <div class="floating-card">
+                    <div class="floating-icon">✓</div>
+                    <div>
+                        <strong>12+ Verified Rentals Live</strong>
+                        <p>Starting ₹3,800/mo • Direct host contact</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Featured Rental Homes Section -->
-    <section class="featured-homes">
-        <h2 class="section-title">Find Your Perfect Rental Home</h2>
-        <p class="featured-subtitle">
-            Discover verified rental properties, apartments, PGs, and houses at affordable prices.
-        </p>
-        <div class="featured-cta">
-            <a href="property-list.html" class="btn btn-primary">Browse All Properties →</a>
+    <!-- Trust Benefits Strip -->
+    <section class="benefits">
+        <div class="benefit-item">
+            <div class="benefit-icon">🛡️</div>
+            <div>
+                <h3>100% Verified Listings</h3>
+                <p>Inspected rooms, PGs &amp; vehicles with clear deposits</p>
+            </div>
         </div>
-        <div class="featured-banner">
-            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200" alt="Rental Home">
+        <div class="benefit-item">
+            <div class="benefit-icon">🏷️</div>
+            <div>
+                <h3>Zero Hidden Brokerage</h3>
+                <p>Connect directly with owners on WhatsApp or call</p>
+            </div>
+        </div>
+        <div class="benefit-item">
+            <div class="benefit-icon">📅</div>
+            <div>
+                <h3>Instant Visit Scheduling</h3>
+                <p>Book your preferred date &amp; slot in seconds</p>
+            </div>
         </div>
     </section>
 
     <!-- Popular Categories -->
-    <section class="categories" id="properties">
-        <h2 class="section-title">Popular Categories</h2>
+    <section class="categories section-padding" id="properties">
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">EXPLORE BY CATEGORY</div>
+                <h2>Popular Rental Categories</h2>
+                <p>Pick what you need — from move-in ready stays to daily mobility.</p>
+            </div>
+            <a href="property-list.html" class="text-link">View All Rentals →</a>
+        </div>
 
         <div class="category-container">
             <div class="category-card" data-category="rooms" tabindex="0" role="button" aria-label="Explore Rooms and PGs">
                 <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" alt="Houses & PGs">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80" alt="Rooms, PGs and Flats">
+                    <span class="category-tag">8+ Verified Stays</span>
                 </div>
                 <div class="category-content">
-                    <h3>🏠 Rooms & PGs</h3>
-                    <p>Verified single rooms, shared PGs, and flats.</p>
-                    <a href="property-list.html?category=rooms" class="category-link">Explore Rooms & PGs →</a>
+                    <div>
+                        <h3>🏠 Rooms &amp; PGs</h3>
+                        <p>Verified single rooms, executive PGs, and furnished 1BHKs.</p>
+                    </div>
+                    <a href="property-list.html?category=rooms" class="category-arrow" aria-label="Explore Rooms and PGs">→</a>
                 </div>
             </div>
 
             <div class="category-card" data-category="cars" tabindex="0" role="button" aria-label="Explore Cars">
                 <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8" alt="Cars">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80" alt="Self-drive Cars">
+                    <span class="category-tag">Self-Drive Ready</span>
                 </div>
                 <div class="category-content">
-                    <h3>🚗 Cars</h3>
-                    <p>Cars for daily trips, weekend getaways, and travel.</p>
-                    <a href="property-list.html?category=cars" class="category-link">Explore Cars →</a>
+                    <div>
+                        <h3>🚗 Cars</h3>
+                        <p>SUVs and hatchbacks for daily commutes and weekend trips.</p>
+                    </div>
+                    <a href="property-list.html?category=cars" class="category-arrow" aria-label="Explore Cars">→</a>
                 </div>
             </div>
 
             <div class="category-card" data-category="bikes" tabindex="0" role="button" aria-label="Explore Bikes">
                 <div class="category-image">
-                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39" alt="Bikes">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80" alt="Bikes and Scooters">
+                    <span class="category-tag">From ₹3,800/mo</span>
                 </div>
                 <div class="category-content">
-                    <h3>🏍️ Bikes</h3>
-                    <p>Affordable bikes, scooters, and commuter rides.</p>
-                    <a href="property-list.html?category=bikes" class="category-link">Explore Bikes →</a>
+                    <div>
+                        <h3>🏍️ Bikes &amp; Scooters</h3>
+                        <p>Cruisers and commuter scooters with complimentary helmet.</p>
+                    </div>
+                    <a href="property-list.html?category=bikes" class="category-arrow" aria-label="Explore Bikes">→</a>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Featured Rentals Preview -->
+    <section class="featured-preview section-padding" id="featured">
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">HANDPICKED FOR YOU</div>
+                <h2>Featured Verified Rentals</h2>
+                <p>Top-rated PGs, studios, and vehicles available right now.</p>
+            </div>
+            <a href="property-list.html" class="text-link">Explore Full Catalog →</a>
+        </div>
+
+        <div class="featured-grid" id="homeFeaturedGrid">
+            <!-- Dynamically populated by script.js + properties-data.js -->
+        </div>
+    </section>
+
     <!-- How RentEase Works -->
-    <section class="how-it-works" id="how-it-works">
-        <h2 class="section-title">How RentEase Works</h2>
-        <p class="how-subtitle">Rent anything in just three simple steps!</p>
+    <section class="how-it-works section-padding" id="how-it-works">
+        <div class="center-heading">
+            <div class="section-eyebrow">SIMPLE PROCESS</div>
+            <h2>How RentEase Works</h2>
+            <p>Rent your next home or ride in three quick, transparent steps.</p>
+        </div>
 
         <div class="steps-container">
             <div class="step-card">
-                <div class="step-emoji">🔍</div>
-                <h3>1. Find Your Rental</h3>
-                <p>Explore verified rooms, PGs, houses, bikes, and cars with zero brokerage.</p>
+                <span class="step-number">01</span>
+                <div class="step-icon">🔍</div>
+                <h3>Find Your Rental</h3>
+                <p>Filter verified rooms, PGs, 1BHKs, cars, and bikes by budget, locality, and amenities.</p>
             </div>
 
             <div class="step-card">
-                <div class="step-emoji">📅</div>
-                <h3>2. Choose Your Dates</h3>
-                <p>Schedule an in-person visit or book instant slots at your convenience.</p>
+                <span class="step-number">02</span>
+                <div class="step-icon">📅</div>
+                <h3>Schedule a Visit</h3>
+                <p>Pick your preferred date and time slot or message the host directly on WhatsApp.</p>
             </div>
 
             <div class="step-card">
-                <div class="step-emoji">🔑</div>
-                <h3>3. Enjoy Your Rental</h3>
-                <p>Move into your new space or drive away with hassle-free rental support.</p>
+                <span class="step-number">03</span>
+                <div class="step-icon">🔑</div>
+                <h3>Move In &amp; Enjoy</h3>
+                <p>Complete transparent paperwork with zero brokerage and manage visits in your dashboard.</p>
             </div>
         </div>
     </section>
@@ -156,28 +251,32 @@
     <!-- Become a Rental Partner -->
     <section class="partner-section">
         <div class="partner-content">
-            <h2>Have Something to Rent?</h2>
+            <div class="section-eyebrow">FOR PROPERTY &amp; FLEET OWNERS</div>
+            <h2>Have a Room, Flat, or Vehicle to Rent?</h2>
             <p>
-                Turn your empty room, flat, PG, or vehicle into an earning opportunity.
-                Join RentEase and connect with thousands of verified tenants.
+                List your property or vehicle on RentEase in minutes and connect directly with verified tenants — zero commission, full control.
             </p>
-            <a href="signup.html" class="btn btn-white partner-btn">Become a Host / Partner →</a>
+            <a href="property-list.html?action=list" class="btn btn-white partner-btn">+ List Your Property Free →</a>
         </div>
+        <div class="partner-decoration" aria-hidden="true">R</div>
     </section>
 
     <!-- About Section -->
-    <section class="about" id="about">
-        <h2 class="section-title">About RentEase</h2>
-        <p class="about-text">
-            RentEase is India's next-generation rental platform designed to bring transparency, affordability, and simplicity to finding accommodations and rentals. From verified co-ed PGs and private studios to personal mobility rentals, we eliminate hidden costs and connect verified hosts directly with renters.
+    <section class="about-section section-padding" id="about">
+        <div class="section-eyebrow">ABOUT RENTEASE</div>
+        <h2>Transparent Renting Made Effortless</h2>
+        <p>
+            RentEase brings transparency, affordability, and speed to renting in India. From verified co-ed PGs and private studio rooms to daily cars and bikes, we eliminate hidden brokerage and connect verified hosts directly with renters.
         </p>
+        <a href="property-list.html" class="text-link">Start Exploring Now →</a>
     </section>
 
     <!-- Newsletter -->
     <section class="newsletter">
         <div>
+            <div class="section-eyebrow">WEEKLY UPDATES</div>
             <h2>Stay in the Loop 📩</h2>
-            <p>Get updates about new rental listings, PG vacancies, and special discounts.</p>
+            <p>Get alerts for newly listed PGs, price drops, and zero-deposit offers.</p>
         </div>
 
         <form id="newsletterForm" class="newsletter-form">
@@ -187,10 +286,46 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contact" class="site-footer home-footer">
-        <p>&copy; 2026 RentEase. All Rights Reserved. | Designed for effortless rentals.</p>
+    <footer id="contact" class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="login.html" class="logo footer-logo">
+                    <span class="logo-icon">R</span>
+                    <span>RentEase</span>
+                </a>
+                <p>Verified rooms, PGs, apartments, cars, and bikes with zero brokerage and direct owner connect.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="property-list.html?category=rooms">Rooms &amp; PGs</a>
+                <a href="property-list.html?category=cars">Self-Drive Cars</a>
+                <a href="property-list.html?category=bikes">Bikes &amp; Scooters</a>
+                <a href="property-list.html?action=list">List a Property</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Account</h3>
+                <a href="dashboard.html">Tenant Dashboard</a>
+                <a href="signin.html">Log In</a>
+                <a href="signup.html">Create Account</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Platform</h3>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About Us</a>
+                <a href="#properties">Categories</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 RentEase. All Rights Reserved.</p>
+            <p>Zero Brokerage • Verified Listings</p>
+        </div>
     </footer>
 
+    <script src="properties-data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

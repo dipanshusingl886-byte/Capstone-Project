@@ -115,25 +115,28 @@ function handleHomeSearch(event) {
     if (event) event.preventDefault();
 
     const input = document.getElementById("heroSearchInput");
-    if (!input) return;
+    const categorySelect = document.getElementById("heroCategorySelect");
+    const query = input ? input.value.trim() : "";
+    const selectedCategory = categorySelect ? categorySelect.value.trim() : "";
 
-    const query = input.value.trim();
-    if (!query) {
-        window.location.href = "property-list.html";
-        return;
-    }
-
-    // Detect if user directly searched a vehicle keyword
-    const lower = query.toLowerCase();
     const params = new URLSearchParams();
-    params.set("search", query);
-    if (lower === "car" || lower === "cars") {
-        params.set("category", "cars");
-    } else if (lower === "bike" || lower === "bikes" || lower === "scooter") {
-        params.set("category", "bikes");
+    if (query) {
+        params.set("search", query);
     }
 
-    window.location.href = `property-list.html?${params.toString()}`;
+    if (selectedCategory) {
+        params.set("category", selectedCategory);
+    } else if (query) {
+        const lower = query.toLowerCase();
+        if (lower === "car" || lower === "cars") {
+            params.set("category", "cars");
+        } else if (lower === "bike" || lower === "bikes" || lower === "scooter") {
+            params.set("category", "bikes");
+        }
+    }
+
+    const qs = params.toString();
+    window.location.href = qs ? `property-list.html?${qs}` : "property-list.html";
 }
 
 function initHomeSearch() {
@@ -279,12 +282,47 @@ function initNewsletterForm() {
     });
 }
 
+async function initHomeFeaturedGrid() {
+    const grid = document.getElementById("homeFeaturedGrid");
+    if (!grid || typeof window.fetchPropertiesFromServerOrLocal !== "function") return;
+
+    const allProps = await window.fetchPropertiesFromServerOrLocal();
+    const rooms = allProps.filter((p) => (p.category || "rooms") === "rooms").slice(0, 2);
+    const cars = allProps.filter((p) => p.category === "cars").slice(0, 1);
+    const bikes = allProps.filter((p) => p.category === "bikes").slice(0, 1);
+    const featured = [...rooms, ...cars, ...bikes];
+
+    const items = featured.length >= 4 ? featured : allProps.slice(0, 4);
+
+    grid.innerHTML = items
+        .map((item) => {
+            const id = encodeURIComponent(String(item.id || item._id));
+            return `
+                <a href="property-details.html?id=${id}" class="home-prop-card">
+                    <div class="home-prop-img-wrap">
+                        <img src="${item.image}" alt="${item.title}" loading="lazy">
+                        <span class="home-prop-badge">${item.type}</span>
+                        <span class="home-prop-rating">⭐ ${item.rating || 4.8}</span>
+                    </div>
+                    <div class="home-prop-body">
+                        <div class="home-prop-price">₹${Number(item.price).toLocaleString("en-IN")} <span>/ ${item.priceUnit || "month"}</span></div>
+                        <div class="home-prop-title">${item.title}</div>
+                        <div class="home-prop-loc">📍 ${item.location}</div>
+                        <div class="home-prop-cta">View Details →</div>
+                    </div>
+                </a>
+            `;
+        })
+        .join("");
+}
+
 function initApp() {
     initThemeToggle();
     initHomeSearch();
     initCategorySelection();
     initAuthNavigation();
     initNewsletterForm();
+    initHomeFeaturedGrid();
 }
 
 window.applyTheme = applyTheme;
