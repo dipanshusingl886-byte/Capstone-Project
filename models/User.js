@@ -22,6 +22,10 @@ const userSchema = new mongoose.Schema(
             type: String,
             default: "Tenant"
         },
+        isVerified: {
+            type: Boolean,
+            default: true
+        },
         phone: {
             type: String,
             default: ""
