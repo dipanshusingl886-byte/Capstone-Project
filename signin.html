@@ -62,7 +62,7 @@
 
             <div id="loginMessage" class="message"></div>
 
-            <button onclick="sendOTP()">
+            <button id="sendOtpBtn" onclick="sendOTP()">
                 Login & Send OTP
             </button>
 
@@ -78,9 +78,11 @@
 
             <h2>Verify OTP 🔐</h2>
 
-            <p class="subtitle">
+            <p class="subtitle" id="otpSubtitle">
                 We sent a 6-digit OTP to your email.
             </p>
+
+            <div id="otpDeliveryBanner" class="banner banner-info" style="display: none;"></div>
 
             <label>Enter OTP</label>
 
@@ -89,12 +91,20 @@
                 id="otp"
                 class="otp-input"
                 maxlength="6"
+                inputmode="numeric"
                 placeholder="000000"
             >
 
+            <div class="otp-meta-row">
+                <span id="otpExpiryTimer" class="otp-timer">Expires in 05:00</span>
+                <button type="button" id="resendOtpBtn" class="btn-link-resend" onclick="resendOTP()" disabled>
+                    Resend OTP (30s)
+                </button>
+            </div>
+
             <div id="otpMessage" class="message"></div>
 
-            <button onclick="verifyOTP()">
+            <button id="verifyOtpBtn" onclick="verifyOTP()">
                 Verify OTP
             </button>
 

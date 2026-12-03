@@ -305,3 +305,43 @@ body.dark-mode .auth-theme-toggle {
     border-color: #475569;
     color: #f8fafc;
 }
+
+.otp-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: -4px 0 12px;
+    font-size: 13px;
+}
+
+.otp-timer {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.btn-link-resend {
+    width: auto;
+    padding: 0;
+    background: transparent;
+    color: #2878ff;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-link-resend:hover:not(:disabled) {
+    transform: none;
+    text-decoration: underline;
+}
+
+.btn-link-resend:disabled {
+    color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+body.dark-theme .otp-timer,
+body.dark-mode .otp-timer {
+    color: #cbd5e1;
+}
